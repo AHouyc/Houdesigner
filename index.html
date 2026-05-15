@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>侯雨辰 | HMI Designer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030303;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .tech-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* 玻璃拟态圆角卡片 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem; /* 圆角小卡片效果 */
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* 图片悬停动效 */
+        .img-hover {
+            transition: transform 0.7s ease, filter 0.7s ease;
+            filter: grayscale(80%);
+        }
+        .glass-card:hover .img-hover {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        /* 渐变文本 */
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #666666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* 视差背景网格 */
+        .grid-bg {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+    <!-- 动态背景 -->
+    <div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
+
+    <!-- 顶部导航 -->
+    <nav class="fixed w-full z-50 mix-blend-difference px-6 py-6 md:px-12 flex justify-between items-center text-sm tracking-widest uppercase tech-font">
+        <div class="font-bold text-white tracking-tighter text-xl">HOU YUCHEN.</div>
+        <div class="hidden md:flex space-x-10 text-gray-400">
+            <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+            <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+            <a href="#about" class="hover:text-white transition-colors">About</a>
+        </div>
+    </nav>
+
+    <!-- Hero 视差首屏 -->
+    <header class="relative h-screen flex flex-col justify-center items-center overflow-hidden z-10 px-6">
+        <div class="parallax text-center" data-speed="0.4">
+            <p class="text-gray-500 uppercase tracking-[0.3em] mb-4 text-sm md:text-base tech-font" data-aos="fade-down">Portfolio 2025</p>
+            <h1 class="text-7xl md:text-9xl font-bold tracking-tighter text-gradient uppercase mb-6 leading-none" data-aos="zoom-out" data-aos-delay="200">
+                HMI <br> DESIGNER
+            </h1>
+            <p class="text-gray-400 max-w-lg mx-auto text-sm md:text-base leading-relaxed" data-aos="fade-up" data-aos-delay="400">
+                专注于智能座舱与车载系统体验设计。<br>
+                构建安全、高效、沉浸的三位一体交互边界。
+            </p>
+        </div>
+        
+        <!-- 滚动提示 -->
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center parallax" data-speed="0.1" data-aos="fade-in" data-aos-delay="800">
+            <span class="text-xs uppercase tracking-widest text-gray-500 mb-2 tech-font">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-gray-500 to-transparent"></div>
+        </div>
+    </header>
+
+    <!-- 核心项目展示 -->
+    <section id="projects" class="relative z-10 py-32 px-6 md:px-12 max-w-7xl mx-auto">
+        <h2 class="text-4xl md:text-6xl font-bold mb-20 text-white tracking-tight tech-font" data-aos="fade-right">
+            SELECTED <span class="text-gray-600">WORKS</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- 项目一 -->
+            <div class="glass-card p-5 group flex flex-col" data-aos="fade-up">
+                <div class="overflow-hidden rounded-xl mb-6 aspect-video">
+                    <img src="https://i.postimg.cc/mr07QSvL/1.png" alt="AI辅助教学平台" class="w-full h-full object-cover img-hover">
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">AI辅助教学平台</h3>
+                <span class="text-xs text-gray-500 font-mono mb-6 block border-b border-gray-800 pb-4">2025.06 - 2025.08</span>
+                
+                <div class="space-y-4 text-sm text-gray-400 flex-grow">
+                    <div><span class="text-white block font-medium mb-1">■ 项目背景</span>应对数字化教学需求，辅助专业课程体系构建。</div>
+                    <div><span class="text-white block font-medium mb-1">■ 项目目标</span>优化课程体验，通过系统监督提升学生实战能力。</div>
+                    <div><span class="text-white block font-medium mb-1">■ 项目职责</span>主导核心界面功能设计及智能化交互链路。</div>
+                    <div><span class="text-white block font-medium mb-1">■ 项目成果</span>显著提升师生教学与反馈效率，达成项目预期。</div>
+                </div>
+            </div>
+
+            <!-- 项目二 -->
+            <div class="glass-card p-5 group flex flex-col" data-aos="fade-up" data-aos-delay="150">
+                <div class="overflow-hidden rounded-xl mb-6 aspect-video">
+                    <img src="https://i.postimg.cc/qqdJXtBx/shou-ye-yi-jing-mo-shi-shu-zi-shi-jie.png" alt="车载HMI系统设计" class="w-full h-full object-cover img-hover">
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">车载HMI系统设计</h3>
+                <span class="text-xs text-gray-500 font-mono mb-6 block border-b border-gray-800 pb-4">2025.08 - 2025.12</span>
+                
+                <div class="space-y-4 text-sm text-gray-400 flex-grow">
+                    <div><span class="text-white block font-medium mb-1">■ 项目背景</span>重构车规级界面层级，解决以往交互链路复杂问题。</div>
+                    <div><span class="text-white block font-medium mb-1">■ 项目目标</span>实现安全、高效、沉浸三位一体的智能交互系统。</div>
+                    <div><span class="text-white block font-medium mb-1">■ 项目职责</span>负责HMI交互逻辑推导与高保真UI视觉输出。</div>
+                    <div><span class="text-white block font-medium mb-1">■ 项目成果</span>用户长期使用体验佳，愿意向他人推荐该系统。</div>
+                </div>
+            </div>
+
+            <!-- 项目三 -->
+            <div class="glass-card p-5 group flex flex-col" data-aos="fade-up" data-aos-delay="300">
+                <div class="overflow-hidden rounded-xl mb-6 aspect-video">
+                    <img src="https://i.postimg.cc/zvLQBpYb/WHALE.png" alt="智能座舱设计" class="w-full h-full object-cover img-hover">
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">智能座舱设计</h3>
+                <span class="text-xs text-gray-500 font-mono mb-6 block border-b border-gray-800 pb-4">2025.12 - 2026.05</span>
+                
+                <div class="space-y-4 text-sm text-gray-400 flex-grow">
+                    <div><span class="text-white block font-medium mb-1">■ 项目背景</span>探索未来出行场景，重塑车内空间的交互价值。</div>
+                    <div><span class="text-white block font-medium mb-1">■ 项目目标</span>调节空间氛围，打造让用户享受的沉浸共享空间。</div>
+                    <div><span class="text-white block font-medium mb-1">■ 项目职责</span>主导座舱多模态交互规范制定及压感体验设计。</div>
+                    <div><span class="text-white block font-medium mb-1">■ 项目成果</span>满足用户个性化心理需求，输出全套可落地规范。</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 工作经验与教育背景 -->
+    <section id="experience" class="relative z-10 py-32 px-6 md:px-12 max-w-7xl mx-auto border-t border-gray-900">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+            
+            <!-- 工作经历 -->
+            <div data-aos="fade-right">
+                <h2 class="text-3xl font-bold mb-12 text-white tech-font">EXPERIENCE</h2>
+                <div class="space-y-12 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-gray-700 before:to-transparent">
+                    
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="w-4 h-4 rounded-full bg-white border-4 border-black absolute left-0 md:left-1/2 -translate-x-1/2 z-10 group-hover:scale-150 transition-transform"></div>
+                        <div class="ml-8 md:ml-0 md:w-5/12 glass-card p-6">
+                            <span class="text-xs text-gray-500 font-mono block mb-2">2025.06 - 2026.05</span>
+                            <h4 class="text-xl font-bold text-white">浙江零跑科技股份有限公司</h4>
+                            <p class="text-gray-400 text-sm mt-1">用户体验设计师 (1年HMI设计经验)</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="w-4 h-4 rounded-full bg-gray-600 border-4 border-black absolute left-0 md:left-1/2 -translate-x-1/2 z-10 group-hover:scale-150 transition-transform"></div>
+                        <div class="ml-8 md:ml-0 md:w-5/12 glass-card p-6 md:text-right">
+                            <span class="text-xs text-gray-500 font-mono block mb-2">2025.04 - 2025.06</span>
+                            <h4 class="text-xl font-bold text-white">深金众装饰工程有限公司</h4>
+                            <p class="text-gray-400 text-sm mt-1">深化设计师</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 个人素质与教育 -->
+            <div id="about" data-aos="fade-left">
+                <h2 class="text-3xl font-bold mb-12 text-white tech-font">EDUCATION & SKILLS</h2>
+                
+                <div class="glass-card p-8 mb-8">
+                    <h4 class="text-sm text-gray-500 uppercase tracking-widest mb-2">Education</h4>
+                    <p class="text-2xl font-bold text-white">中南林业科技大学</p>
+                    <p class="text-gray-400 mt-2">统招本科 · 综合素质人才</p>
+                </div>
+
+                <div class="glass-card p-8">
+                    <h4 class="text-sm text-gray-500 uppercase tracking-widest mb-6">Core Capabilities</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-gray-300 hover:bg-white hover:text-black transition-colors cursor-default">车载HMI架构设计</span>
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-gray-300 hover:bg-white hover:text-black transition-colors cursor-default">多模态交互</span>
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-gray-300 hover:bg-white hover:text-black transition-colors cursor-default">高保真UI原型</span>
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-gray-300 hover:bg-white hover:text-black transition-colors cursor-default">用户体验(UX)推导</span>
+                        <span class="px-4 py-2 border border-gray-700 rounded-full text-sm text-gray-300 hover:bg-white hover:text-black transition-colors cursor-default">座舱空间体验</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-20 border-t border-gray-900 text-center px-6">
+        <h2 class="text-4xl md:text-6xl font-bold text-white mb-6 tech-font uppercase" data-aos="zoom-in">Let's Create <br><span class="text-gray-700">Together.</span></h2>
+        <a href="mailto:1160621578@qq.com" class="inline-block mt-4 text-xl text-gray-400 hover:text-white transition-colors border-b border-gray-600 hover:border-white pb-1">
+            1160621578@qq.com
+        </a>
+        <p class="mt-16 text-xs text-gray-700 tech-font uppercase tracking-widest">© 2025 HOU YUCHEN. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 初始化 AOS 滚动动画
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 50
+        });
+
+        // 原生视差滚动效果核心逻辑 (参考现代网站滚动视差)
+        window.addEventListener("scroll", () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll(".parallax");
+            
+            requestAnimationFrame(() => {
+                parallaxElements.forEach((el) => {
+                    const speed = el.getAttribute("data-speed");
+                    // 计算 Y 轴位移
+                    const yPos = -(scrolled * speed);
+                    el.style.transform = `translateY(${yPos}px)`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
